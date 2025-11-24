@@ -15,8 +15,8 @@
 #include "esp_http_server.h"   // ESP32 HTTP server library, used to handle Web requests
 
 // Replace with your network credentials
- const char *ssid = "your_SSID";      // Set to your Wi-Fi name
- const char *password = "your_PASSWORD";  // Set to your Wi-Fi passwords
+const char *ssid = "your_SSID";          // Set to your Wi-Fi name
+const char *password = "your_PASSWORD";  // Set to your Wi-Fi passwords
 
 //Set camera pins
 #define PWDN_GPIO_NUM 32
@@ -43,12 +43,17 @@
 #define MOTOR_L_PIN_1 13
 #define MOTOR_L_PIN_2 12
 //Set LED pins
-#define LED_GPIO_NUM 4  
+#define LED_GPIO_NUM 4
 //The variable of speed value is initially 170
 int MOTOR_R_Speed = 170;
 int MOTOR_L_Speed = 170;
 
-#define PART_BOUNDARY "123456789000000000000987654321" // A boundary used to split MIME streams
+// Video Vertical Flip Setting
+// Controls whether the video image is flipped vertically (upside down)
+// When set to true, the image will be flipped vertically; when false, displays normally
+bool Video_Flip = false;  // true = vertical flip enabled, false = vertical flip disabled
+
+#define PART_BOUNDARY "123456789000000000000987654321"  // A boundary used to split MIME streams
 static const char *_STREAM_CONTENT_TYPE = "multipart/x-mixed-replace;boundary=" PART_BOUNDARY;
 static const char *_STREAM_BOUNDARY = "\r\n--" PART_BOUNDARY "\r\n";
 static const char *_STREAM_PART = "Content-Type: image/jpeg\r\nContent-Length: %u\r\n\r\n";
@@ -69,7 +74,7 @@ void setup() {
   Serial.begin(115200);
   Serial.setDebugOutput(false);
 
-//Configure camera
+  //Configure camera
   camera_config_t config;
   config.ledc_channel = LEDC_CHANNEL_0;
   config.ledc_timer = LEDC_TIMER_0;
@@ -108,6 +113,18 @@ void setup() {
     Serial.printf("Camera init failed with error 0x%x", err);
     return;
   }
+
+  // Video Orientation Configuration Code
+  if (Video_Flip) {
+    // Reduce resolution to VGA for higher frame rate
+    sensor_t *s = esp_camera_sensor_get();
+    s->set_framesize(s, FRAMESIZE_VGA);
+
+    // Apply vertical flip only, disable horizontal mirror
+    s->set_vflip(s, 1);    // 1 = Enable vertical flip, 0 = Disable vertical flip
+    s->set_hmirror(s, 0);  // 1 = Enable horizontal mirror, 0 = Disable horizontal mirror
+  }
+
   // Wi-Fi connection
   WiFi.begin(ssid, password);
   while (WiFi.status() != WL_CONNECTED) {
@@ -383,7 +400,7 @@ static esp_err_t action_handler(httpd_req_t *req) {
     } else if (strstr(query, "led=off")) {
       Serial.println("LED OFF");
       digitalWrite(LED_GPIO_NUM, LOW);  // LED关闭
-    } else if (strstr(query, "go=plus")) {  
+    } else if (strstr(query, "go=plus")) {
 
       MOTOR_R_Speed = MOTOR_R_Speed + 85;
       MOTOR_L_Speed = MOTOR_L_Speed + 85;
