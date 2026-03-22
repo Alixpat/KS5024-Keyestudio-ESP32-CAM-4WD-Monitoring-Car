@@ -23,8 +23,9 @@ void setup() {
 }
 
 void loop() {
-  // put your main code here, to run repeatedly:
-   //Forward .  Use analogWrite to output analog values for speed control
+  // Use analogWrite to output analog values for speed control
+  // Forward
+  Serial.println("Forward");
   analogWrite(MOTOR_R_PIN_1, 0);
   analogWrite(MOTOR_R_PIN_2, MOTOR_R_Speed);
   analogWrite(MOTOR_L_PIN_1, MOTOR_L_Speed);

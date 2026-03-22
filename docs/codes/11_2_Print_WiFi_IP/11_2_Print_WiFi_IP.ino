@@ -12,7 +12,7 @@ const char* ssid = "your_SSID";
 const char* password = "your_PASSWORD";
 
 void setup() {
-  Serial.begin(9600);
+  Serial.begin(115200);
   //Initialize wifi
   WiFi.begin(ssid, password);
   //Scan wifi; if connection is not complete, it is always in the state of connecting; while loop

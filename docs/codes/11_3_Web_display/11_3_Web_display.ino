@@ -17,8 +17,10 @@ httpd_handle_t camera_httpd = NULL;  // HTTP server handle, used to start the se
 static const char PROGMEM INDEX_HTML[] = R"rawliteral(
 <html>
   <head>
+    <title>ESP32 Web Display</title>
+  </head>
   <body>
-    <h1>Hello World</h1>  <!-- 页面正文中的标题文本 -->
+    <h1>Hello World</h1>
   </body>
 </html>
 )rawliteral";

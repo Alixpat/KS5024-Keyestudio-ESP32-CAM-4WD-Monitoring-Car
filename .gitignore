@@ -1,8 +1,25 @@
-*.gitignore.*
+# Build output
+/_build/
+_build/
+
+# Sphinx templates and static (generated)
+/_static/
+/_templates/
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# IDE
+.vscode/
+*.swp
+*.swo
+
+# Build system
 make.bat
 Makefile
-*副本*
-Thumbs.db
+
+# Documents and media (not tracked)
 *.doc
 *.docx
 *.pdf
@@ -10,13 +27,10 @@ Thumbs.db
 *.mov
 *.mp4
 *.flv
-*.log
 *.APK
-.vscode
-.DS_Store
 
+# Logs
+*.log
+
+# Temp
 /tmpX/
-/_build/
-/_static/
-/_templates/
-/.vscode/

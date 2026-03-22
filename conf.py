@@ -17,9 +17,9 @@
 
 # -- Project information -----------------------------------------------------
 
-project = 'keyestudio WiKi'
-author = 'keyestudio WiKi'
-copyright = 'Shenzhen keyestudio Technology Co., Ltd'
+project = 'KS5024 ESP32-CAM 4WD Monitoring Car'
+author = 'Keyestudio'
+copyright = 'Shenzhen Keyestudio Technology Co., Ltd'
 
 # -- General configuration ---------------------------------------------------
 

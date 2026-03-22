@@ -37,7 +37,9 @@ const char *password = "your_PASSWORD";  // Set to your Wi-Fi passwords
 #define HREF_GPIO_NUM 23
 #define PCLK_GPIO_NUM 22
 
-//Set motor pins
+// Motor control pins
+// NOTE: These pins (12-15) are shared with the onboard SD card reader.
+// The SD card slot cannot be used when motors are connected.
 #define MOTOR_R_PIN_1 14
 #define MOTOR_R_PIN_2 15
 #define MOTOR_L_PIN_1 13
@@ -209,7 +211,6 @@ static const char PROGMEM INDEX_HTML[] = R"rawliteral(
       .stop { grid-area: stop; }
       .right { grid-area: right; }
       .backward { grid-area: backward; }
-      .backwa { grid-area: backwa; }
       .plus { grid-area: plus; }
       .minus { grid-area: minus; }
       .keyes { grid-area: keyes; }
@@ -224,6 +225,7 @@ static const char PROGMEM INDEX_HTML[] = R"rawliteral(
       }
     </style>
   </head>
+
   <body>
     <h1>ESP32-CAM Robot</h1>
     
@@ -290,6 +292,8 @@ static esp_err_t index_handler(httpd_req_t *req) {
   return httpd_resp_send(req, (const char *)INDEX_HTML, strlen(INDEX_HTML));
 }
 
+// MJPEG stream handler: captures frames from the camera and sends them
+// as a continuous multipart JPEG stream to the connected client
 static esp_err_t stream_handler(httpd_req_t *req) {
   camera_fb_t *fb = NULL;
   esp_err_t res = ESP_OK;
@@ -349,7 +353,11 @@ static esp_err_t stream_handler(httpd_req_t *req) {
   return res;
 }
 
-// Control action processing
+// Handle control actions from the web interface
+// Supported query parameters:
+//   go=forward|backward|left|right|stop  - Motor control
+//   go=plus|minus                        - Speed adjustment
+//   led=on|off                           - LED control
 static esp_err_t action_handler(httpd_req_t *req) {
   char query[100];
   int len = httpd_req_get_url_query_len(req) + 1;
@@ -396,32 +404,24 @@ static esp_err_t action_handler(httpd_req_t *req) {
       analogWrite(MOTOR_L_PIN_2, 0);
     } else if (strstr(query, "led=on")) {
       Serial.println("LED ON");
-      digitalWrite(LED_GPIO_NUM, HIGH);  // LED开启
+      digitalWrite(LED_GPIO_NUM, HIGH);  // Turn LED on
     } else if (strstr(query, "led=off")) {
       Serial.println("LED OFF");
-      digitalWrite(LED_GPIO_NUM, LOW);  // LED关闭
+      digitalWrite(LED_GPIO_NUM, LOW);  // Turn LED off
     } else if (strstr(query, "go=plus")) {
-
+      // Increase speed by one level (85 per step, max 255)
       MOTOR_R_Speed = MOTOR_R_Speed + 85;
       MOTOR_L_Speed = MOTOR_L_Speed + 85;
       if (MOTOR_L_Speed >= 255) MOTOR_L_Speed = 255;
       if (MOTOR_R_Speed >= 255) MOTOR_R_Speed = 255;
-      // Serial.println("Speed +");
-      // Serial.print("MOTOR_L_Speed:");
-      // Serial.println(MOTOR_L_Speed);
-      // Serial.print("MOTOR_R_Speed:");
-      // Serial.println(MOTOR_R_Speed);
+      Serial.printf("Speed up: L=%d R=%d\n", MOTOR_L_Speed, MOTOR_R_Speed);
     } else if (strstr(query, "go=minus")) {
-
+      // Decrease speed by one level (85 per step, min 85)
       MOTOR_R_Speed = MOTOR_R_Speed - 85;
       MOTOR_L_Speed = MOTOR_L_Speed - 85;
       if (MOTOR_L_Speed <= 85) MOTOR_L_Speed = 85;
       if (MOTOR_R_Speed <= 85) MOTOR_R_Speed = 85;
-      // Serial.println("Speed -");
-      // Serial.print("MOTOR_L_Speed:");
-      // Serial.println(MOTOR_L_Speed);
-      // Serial.print("MOTOR_R_Speed:");
-      // Serial.println(MOTOR_R_Speed);
+      Serial.printf("Speed down: L=%d R=%d\n", MOTOR_L_Speed, MOTOR_R_Speed);
     }
   }
 
@@ -429,6 +429,9 @@ static esp_err_t action_handler(httpd_req_t *req) {
   return ESP_OK;
 }
 
+// Start two HTTP servers:
+// - Port 80: serves the control web page and handles action commands
+// - Port 81: serves the MJPEG video stream
 void startCameraServer() {
   httpd_config_t config = HTTPD_DEFAULT_CONFIG();
   config.server_port = 80;
