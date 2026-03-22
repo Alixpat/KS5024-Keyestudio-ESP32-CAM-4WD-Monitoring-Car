@@ -128,103 +128,11 @@ The board is equipped with CH340 USB-to-serial converter which is responsible fo
 
 Before installing the driver, you need to connect the adapter board to the computer via a USB cable. The USB driver must be installed otherwise you will not find the port number of ESP32-CAM when uploading codes.
 
-### 4.2.1 Windows
+The adapter board uses a CH340 USB-to-serial chip. You need to install the appropriate driver for your operating system.
 
-[Click to download Windows CH340 driver](./Windows.zip).
+Download the CH340 driver from the official WCH website: [https://www.wch-ic.com/downloads/CH341SER_EXE.html](https://www.wch-ic.com/downloads/CH341SER_EXE.html)
 
-![](./media/a7.png)
-
-<p style="color:red;">Note: After downloading, unzip and store it. We recommend download it on desktop so you can easily find it.</p>
-
-For Windows 10 or higher versions, the driver is built in computer.
-
-Connect the board to your computer, and click Computer--Attributes--Device Manager. As shown below, the driver is installed.
-
-![](./media/a8.png)
-
-If there is a yellow exclamation mark, you need to install the driver manually.
-
-![](./media/a9.png)
-
-Click ![](./media/a10.png) to choose “**Update drive**” to update the driver.
-
-![](./media/a11.png)
-
-Click “**Browse my computer for drivers**”.
-
-![](./media/a12.png)
-
-Enter“**Browse...**” to find the file “usb_ch341_3.1.2009.06” and tap “**Next**”.
-
-![](./media/a13.png)
-
-Close the page after installation, and then the serial port number appears.
-
-![](./media/a14.png)
-
-Finally, click Computer--Attributes--Device Manager:
-
-![](./media/a8.png)
-
-### 4.2.2 MAC：
-
-[Click to download MAC CH340 driver](./MAC.zip).
-
-![a15](./media/a15.png)
-
-<p style="color:red;">Note: After downloading, unzip and store it. We recommend download it on desktop so you can easily find it.</p>
-
-Step 1: Download the driver from the Website and extract the file to the local installation directory.
-
-![](./media/a16.png)
-
-Step 2: For details about how to install the driver in pkg format by default, see Step 3. If OS X 11.0 or later does not support Rosetta, refer to Step 4 to install the dmg driver.
-
-Before installation, please forward to “System Preferences”->“Security & Privacy”->“General” page, below the title “Allow apps downloaded from:” choose the choice 2->“Mac App Store and identified developers”, then the driver will work normally.
-
-![a17](./media/a17.png)
-
-Step 3: To install the driver in pkg format, tap the driver file → Continue→ Install
-
-![](./media/a18.png)
-
-![a19](./media/a19.png)
-
-Then the installation will be successful
-
-![a20](./media/a20.png)
-
-![a21](./media/a21.png)
-
-To install the pkg format driver on OS X 11.0 and later: Open “LaunchPad” → “CH34xVCPDriver” → Install
-
-![a22](./media/a22.png)
-
-When using OS X 10.9 to OS X 10.15, click “Restart” to restart your computer, and perform the following steps after the restart.
-
-![a23](./media/a23.png)
-
-Step 4: To install the dmg driver, tap the dmg file and drag “CH34xVCPDriver” to enter the application folder in the operating system.
-
-![a24](./media/a24.png)
-
-Then open “LaunchPad” → “CH34xVCPDriver” → Install
-
-![a25](./media/a25.png)
-
-Then the installation will be successful
-
-![a26](./media/a26.png)
-
-When inserting the CH340 control board into the USB port, open System Report  →  Hardware → USB. On the right is USB Device Tree. If the USB device is working properly, you will find a device whose “Vendor ID” is [0x1a86].
-
-![a27](./media/a27.png)
-
-Open “Terminal” program under Applications-Utilities folder and type the command “ls /dev/tty*”.
-
-![a28](./media/a28.png)
-
-You should see the “tty.wchusbserialx” where “x” is the assigned device number similar to Windows COM port assignment.
+After installation, connect the adapter board to your computer via USB. A new serial port should appear (e.g. COM3 on Windows, /dev/ttyUSB0 on Linux, /dev/tty.wchusbserial* on macOS). If the port does not appear, check your driver installation.
 
 # 5. Car Assembly
 
@@ -411,97 +319,29 @@ In one word, Arduino IDE is easy-to-use for beginners, yet flexible enough for a
 
 ## 6.2 Download Arduino IDE
 
-### **6.2.1 For Windows**
+Arduino official website: [https://www.arduino.cc/](https://www.arduino.cc/)
 
-Arduino official: [https://www.arduino.cc/](https://www.arduino.cc/)
-
-Enter the website and click **SOFTWARE** to download the latest Arduino software:
-
-![a29](./media/a29.png)
-
-Arduino boasts multiple versions such as Widows, mac and Linux(as shown below), please ensure that the one you download is compatible with your computer.
-
-![](./media/a30.png)
-
-Here,  we will take Windows system as an example to introduce how to download and install it. Two versions are provided for Windows: for installing and for downloading(a zipped file, no need to install).
-
-![a31](./media/a31.png)
-
-Click **JUST DOWNLOAD** to download the software. 
-
-### **6.2.2  For MAC**
-
-Its download method is similar to the Windows.
-
-![](./media/a32.png)
-
-Follow the prompts to install.
-
-### **6.2.3 Steps**
-
-1.Save the .exe file downloaded from the software page to your hard drive and simply run the file .
-
-![a33](./media/a33.png)
-
-2.Read the License Agreement and agree it.
-
-![a34](./media/a34.png)
-
-3.Choose the installation options.
-
-![a35](./media/a35.png)
-
-4.Choose the install location.
-
-![a36](./media/a36.png)
-
-5.Click finish and run Arduino IDE
-
-![a37](./media/a37.png)
+Go to **SOFTWARE** and download the latest Arduino IDE for your operating system (Windows, macOS or Linux). Follow the installer instructions for your platform.
 
 
 
 ## 6.3  Install ESP32 Board
 
-### 6.3.1 For Windows/MAC (under Stable Network Conditions)
+Open Arduino IDE and click “Tools” → “Board”. ESP32 is not installed by default, so we need to install it manually.
 
-Open Arduino IDE and click “Tools” → “Board”. But we cannot find ESP32, so we need to install it manually.
+**Installation Steps:**
 
-![a38](./media/a38.png)
+1. Open Arduino IDE.
+2. Click “**File → Preferences**”, add the following URL in **Additional boards manager URLs** and click **OK**:
+   ```
+   https://espressif.github.io/arduino-esp32/package_esp32_index.json
+   ```
+3. Open the **Board Manager** (Tools → Board → Boards Manager, or click the board manager icon).
+4. Search for **ESP32** and install version `2.0.12`. During installation, keep the network stable. If the installation fails, repeat the above steps.
 
-**Installation Steps of the ESP32：**
+> **Note:** We use ESP32 version 2.0.12. Please be consistent to avoid version incompatibility.
 
-Open Arduino IDE.
-
-Click “**File → Preferences**”, add the link **https://espressif.github.io/arduino-esp32/package_esp32_index.json** in Additional boards manager URLs and click **OK**.
-
-![](./media/a39.png)
-
-Select the icon of board manager to open the the board options.
-
-![](./media/a40.png)
-
-Search for **ESP32** in the search box and click version `2.0.12` to install. **During installation, keep the network stable. If the installation fails, repeat the above steps.**
-
-Note that here we choose ESP32 2.0.12. Please be consistent with us to avoid version incompatibility.
-
-![a41](./media/a41.jpeg)
-
-Click `Tools` and you will see the ESP32 development board.
-
-![a42](./media/a42.png)
-
-### 6.3.2 For Windows (Fast Installation, Transferable-for-use)
-
-A `ESP32 2.0.12` package is provided to directly download. After installing Arduino IDE, click this package to install `ESP32 2.0.12`. [Click here to download the ESP32 2.0.12 package](https://fs.keyestudio.com/ESP32).
-
-After finishing download, close Arduino IDE and run the .exe file to install. After that, you will see the ESP32 on Arduino IDE. Note that this file may be mistaken for a virus, please feel free to use it.
-
-![a43](./media/a43.png)
-
-Click `Tools` and you will see the ESP32 development board.
-
-![a42](./media/a42.png)
+5. Click `Tools` and you will see the ESP32 development board.
 
 ## 6.4 Use Arduino IDE
 
@@ -532,7 +372,7 @@ Click `Tools` → `Board:"xxxxxx"` → `esp32`, scroll the mouse and find `AI Th
 
 ![a46](./media/a46.png)
 
-Choose COM port. You may check your port number at Device Manager. If there are many COM ports, unplug the cable of board to see which port disappears. Then that one is the port ready to use. If there is no COM port, please check whether driver is installed.
+Choose the serial port. If there are many ports listed, unplug the USB cable to see which port disappears. That is the one to use. If no port appears, check whether the CH340 driver is installed (see section 4.2).
 
 ![a47](./media/a47.jpeg)
 
@@ -857,9 +697,7 @@ To learn more about the Arduino API, check out the [Language Reference | Arduino
 
 These files include source codes.
 
-[Click to download the code files](./codes.zip).
-
-![a55](./media/a55.png)
+All code files are available in the [codes/](./codes/) folder of this repository.
 
 # 9. On-board LED
 

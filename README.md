@@ -68,11 +68,11 @@ For the full kit list including screws and fasteners, see the [complete document
 
 - [Arduino IDE](https://www.arduino.cc/en/software) (1.8+ or 2.x)
 - ESP32 board package installed in Arduino IDE
-- CH340 USB driver ([Windows](docs/Windows.zip) | [macOS](docs/MAC.zip))
+- [CH340 USB driver](https://www.wch-ic.com/downloads/CH341SER_EXE.html)
 
 ### Setup
 
-1. **Install the driver**: Install the CH340 USB driver for your OS.
+1. **Install the driver**: Install the CH340 USB driver for your OS from the [WCH website](https://www.wch-ic.com/downloads/CH341SER_EXE.html).
 2. **Configure Arduino IDE**:
    - Go to **Tools > Board** and select **AI Thinker ESP32-CAM**.
    - Set **Upload Speed** to **115200**.
